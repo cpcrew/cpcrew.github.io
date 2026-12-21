@@ -1,0 +1,51 @@
+name: Update directory data
+
+# Pulls the published Google Sheet every hour and refreshes people.json.
+# Needs a repository variable named SHEET_CSV_URL (Settings > Secrets and
+# variables > Actions > Variables) holding the sheet's "publish to web" CSV link.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+
+concurrency:
+  group: directory-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download sheet as CSV
+        env:
+          SHEET_CSV_URL: ${{ vars.SHEET_CSV_URL }}
+        run: |
+          if [ -z "$SHEET_CSV_URL" ]; then
+            echo "ERROR: repository variable SHEET_CSV_URL is not set"
+            exit 1
+          fi
+          curl --fail --location --silent --show-error \
+            --max-time 30 --retry 3 --retry-delay 2 \
+            "$SHEET_CSV_URL" -o "$RUNNER_TEMP/people.csv"
+
+      - name: Convert to people.json
+        run: python3 scripts/sheet_to_json.py "$RUNNER_TEMP/people.csv" people.json
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add people.json
+          if git diff --cached --quiet; then
+            echo "No data changes"
+          else
+            git commit -m "Update directory data"
+            git push
+          fi
