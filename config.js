@@ -5,7 +5,7 @@ window.SITE_CONFIG = {
   company: "Vevo",
 
   // Shown in the top bar and the browser tab.
-  siteName: "Original Content Talent Network",
+  siteName: "The Originals Crew",
 
   // Small label above the headline.
   eyebrow: "Former {company} colleagues, open to new roles",
