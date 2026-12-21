@@ -8,7 +8,7 @@ window.SITE_CONFIG = {
   siteName: "The Originals Crew",
 
   // Small label above the headline.
-  eyebrow: "Former {company} colleagues, open to new roles",
+  eyebrow: "{company} Original Content alumni",
 
   // Main headline and the sentence under it. {count} is replaced with the
   // number of people listed.
