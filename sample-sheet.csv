@@ -1,0 +1,9 @@
+Timestamp,Name,Current or last role,Personal email,Phone (optional),City (choose all that apply),Titles you want (up to three),Where you'd love to work,"Reel, portfolio or LinkedIn",Approved
+12/1/2026 9:00:00,Sample Person One,Senior Programming Manager,private1@example.com,555-0101,"New York, Remote","Programming Director, Head of Content, Senior Programming Manager",Private answer one,https://www.linkedin.com/in/example-one,Yes
+12/1/2026 9:05:00,Sample Person Two,Video Producer,private2@example.com,,LA,"Senior Producer, Creative Producer",Private answer two,www.example.com/reel,Yes
+12/1/2026 9:10:00,Sample Person Three,Content Strategist,private3@example.com,,"New York, Open to moving","Content Strategy Lead, Editorial Manager",Private answer three,https://www.linkedin.com/in/example-three,Yes
+12/1/2026 9:15:00,Sample Person Four,Music Editor,private4@example.com,555-0104,"New York, LA","Music Supervisor, Senior Editor, Curator",Private answer four,https://vimeo.com/example-four,Yes
+12/1/2026 9:20:00,Sample Person Five,Playlist Curator,private5@example.com,,Remote,"Curation Lead, Music Programmer",Private answer five,linkedin.com/in/example-five,Yes
+12/1/2026 9:25:00,Sample Person Six,Post-Production Supervisor,private6@example.com,,"LA, Remote","Post Supervisor, Head of Post",Private answer six,https://www.linkedin.com/in/example-six,Yes
+12/1/2026 9:30:00,Sample Person Seven,Artist Relations Manager,private7@example.com,,"New York, Nashville","Artist Relations Director, Label Partnerships Manager",Private answer seven,no link yet,Yes
+12/1/2026 9:35:00,Sample Not Approved,Associate Producer,private8@example.com,,New York,"Producer",Private answer eight,https://www.linkedin.com/in/example-eight,No

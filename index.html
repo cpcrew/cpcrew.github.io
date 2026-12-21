@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Talent Directory</title>
+  <meta name="description" content="Search former colleagues by name, role, city and the titles they are looking for." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="wrap nav-inner">
+      <a class="brand" id="siteName" href="./">Team Talent Directory</a>
+      <a class="btn btn-primary" id="joinLink" target="_blank" rel="noopener noreferrer" hidden>Join the directory</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1 id="headline"></h1>
+      <p class="subtext" id="subtext"></p>
+    </div>
+  </header>
+
+  <p class="note" id="note" hidden></p>
+
+  <main class="wrap">
+    <section class="controls" aria-label="Search and filters">
+      <input id="search" type="search" placeholder="Search names, roles or titles wanted…" aria-label="Search the directory" />
+      <select id="cityFilter" aria-label="Filter by city">
+        <option value="">All cities</option>
+      </select>
+    </section>
+
+    <div id="chips" class="chips" role="group" aria-label="Browse by city"></div>
+
+    <div class="toolbar">
+      <p id="count" role="status">Loading…</p>
+      <div class="toolbar-actions">
+        <button id="clear" class="btn" type="button">Clear all</button>
+        <button id="share" class="btn" type="button">Copy link to results</button>
+      </div>
+    </div>
+
+    <section id="grid" class="grid" aria-live="polite"></section>
+
+    <p class="footer" id="updateNote" hidden>
+      Found a job, need to change something, or want to be removed?
+      <a id="updateLink" target="_blank" rel="noopener noreferrer">Send a request</a>.
+    </p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
