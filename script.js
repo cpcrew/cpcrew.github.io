@@ -22,7 +22,7 @@
   function fill(text, total) {
     const filled = String(text || "")
       .replace(/\{company\}/g, cfg.company || "")
-      .replace(/\{count\}/g, total == null ? "" : String(total))
+      .replace(/\{count\}/g, total ? String(total) : "")
       .replace(/\s+/g, " ")
       .trim();
     return filled.charAt(0).toUpperCase() + filled.slice(1);
@@ -158,10 +158,11 @@
     const shown = filtered();
     els.grid.replaceChildren(...shown.map(card));
     if (!shown.length) {
-      els.grid.append(el("p", "empty", "No one matches that search. Try fewer keywords or clear the filters."));
+      els.grid.append(el("p", "empty", people.length ? "No one matches that search. Try fewer keywords or clear the filters." : "Profiles are being added. Check back soon."));
     }
-    els.count.textContent =
-      shown.length === people.length
+    els.count.textContent = !people.length
+      ? ""
+      : shown.length === people.length
         ? "Showing all " + people.length + " people"
         : "Showing " + shown.length + " of " + people.length + " people";
 

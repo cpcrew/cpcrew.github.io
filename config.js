@@ -12,8 +12,8 @@ window.SITE_CONFIG = {
 
   // Main headline and the sentence under it. {count} is replaced with the
   // number of people listed.
-  headline: "Find your next great hire.",
-  subtext: "{count} former {company} professionals affected by the recent layoff and currently searching, organised so recruiters can find relevant talent fast.",
+  headline: "The people behind the work.",
+  subtext: "{count} producers, directors, programmers and partnership leads from {company}'s original content team, now open to new roles.",
 
   // One-line note under the header. Leave "" to hide it.
   note: "Profiles are opt-in, reviewed before publishing, and include only information each person chose to share. Run by former colleagues; not affiliated with {company}.",
